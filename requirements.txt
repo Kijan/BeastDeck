@@ -1,0 +1,19 @@
+# --- Pflicht ---
+PySide6>=6.6            # GUI + Tray
+bleak>=0.22            # BLE-Kommunikation mit dem Kühler
+
+# --- Telemetrie (optional, degradiert sauber wenn nicht vorhanden) ---
+nvidia-ml-py>=12.0     # GPU-Temp via NVML (import: pynvml), nutzt den NVIDIA-Treiber
+
+# --- Windows-Telemetrie ohne Ring0-Treiber (optional) ---
+wmi>=1.5               # Pack-Spannung + grobe Thermal-Zone-Temp über WMI (zieht pywin32)
+                       # Akkustand läuft auch ohne dieses Paket (reines ctypes/kernel32).
+
+# --- Home Assistant ---
+paho-mqtt>=2.0         # MQTT-Publisher + HA Discovery
+
+# Hinweis: Die echte CPU-Kern-Temp und die Lüfter-RPM kommen erst aus dem EC und
+# brauchen später einen Ring0-Treiber (WinRing0/inpoutx64) + Admin. Akkustand,
+# Pack-Spannung und eine grobe Thermal-Zone-Temp liefert Windows schon jetzt
+# ohne Treiber (siehe winsensors.py). Ohne all das startet das Tool trotzdem,
+# die betroffenen Werte zeigen dann "n/a". GPU-Temp läuft ohne Admin sofort.

@@ -179,3 +179,13 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+
+# BeastDeck – lokale Konfiguration mit Geheimnissen (MQTT-Passwort etc.)
+config.toml
+# Proprietaere Fremd-Software - NIE ins Repo (nur lokal zur Analyse)
+GCUService.exe
+*.exe
+
+# Reverse-Engineering-Notizen aus proprietaerer exe - vorerst nur lokal
+docs/EC-REGISTER.md
+docs/GCUService-ADDR-map.txt

@@ -1,0 +1,22 @@
+# Kopiere diese Datei nach  config.toml  und passe sie an.
+# config.toml wird (falls vorhanden) automatisch geladen.
+
+[general]
+poll_interval_s = 2.0      # Telemetrie-Intervall (Sekunden)
+show_min_max = true        # Min/Max-Spalten in der Telemetrie (wie HWiNFO)
+
+[cooler]
+# Bevorzugte BLE-Adresse oder Name. Leer lassen = automatisch suchen.
+address = ""               # z.B. "AA:BB:CC:DD:EE:FF"
+name_filter = "LCT"        # Namensfragment zum Finden des Kühlers beim Scan
+auto_connect = true        # beim Start automatisch verbinden -> Pumpe läuft an
+
+[homeassistant]
+enabled = false            # auf true setzen, wenn HA/MQTT genutzt werden soll
+host = "homeassistant.local"
+port = 1883
+username = ""
+password = ""
+discovery_prefix = "homeassistant"
+node_id = "beastdeck"
+device_name = "Erazer Beast 16 X1 Ultimate"

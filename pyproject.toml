@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "beastdeck"
+version = "0.1.0"
+description = "Steuer- und Monitoring-Tool für die externe Laptop-Wasserkühlung (Tongfang GY6 / LCT22002)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "GPL-3.0-or-later" }
+dependencies = [
+    "PySide6>=6.6",
+    "bleak>=0.22",
+]
+
+[project.optional-dependencies]
+# Telemetrie – alles degradiert sauber auf n/a, wenn es fehlt
+telemetry = [
+    "nvidia-ml-py>=12.0",   # GPU-Temp via NVML
+    "wmi>=1.5",             # Pack-Spannung + Thermal-Zone (zieht pywin32)
+]
+ha = ["paho-mqtt>=2.0"]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["beastdeck*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
